@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1000,
+        "name_en": "gobi ",
+        "price": 50,
+        "calories": 456,
+        "category": "Starters",
+        "image": "assets\\gobi.jpeg"
+    },
+    {
+        "id": 1001,
+        "name_en": "baby corn",
+        "price": 129,
+        "calories": 549,
+        "category": "Starters",
+        "image": "assets\\baby.jpeg"
+    },
+    {
+        "id": 1002,
+        "name_en": "baby",
+        "price": 129,
+        "calories": 578,
+        "category": "Starters",
+        "image": "assets\\baby.jpeg"
+    },
+    {
+        "id": 1003,
+        "name_en": "gobi",
+        "price": 79,
+        "calories": 567,
+        "category": "Veg",
+        "image": "assets\\gobi.jpeg"
+    },
+    {
+        "id": "KDS_1004",
+        "name_en": "gobi",
+        "price": 70,
+        "calories": 752,
+        "category": "Starters",
+        "image": "assets\\gobi.jpeg"
+    }
+]

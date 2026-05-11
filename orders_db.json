@@ -1,0 +1,80 @@
+[
+    {
+        "order_id": "ORD-1715200000",
+        "customer": "Rahul",
+        "table": "T-1",
+        "items": [
+            {
+                "id": "52771",
+                "display_name": "Spicy Arrabbiata",
+                "price": 450
+            }
+        ],
+        "total": 450,
+        "method": "UPI",
+        "status": "Completed",
+        "time": "2026-05-08 14:20"
+    },
+    {
+        "order_id": "ORD-1715201000",
+        "customer": "Priya",
+        "table": "T-5",
+        "items": [
+            {
+                "id": "52874",
+                "display_name": "Chicken Teriyaki",
+                "price": 580
+            },
+            {
+                "id": "1000",
+                "display_name": "Gobi Manchurian",
+                "price": 180
+            }
+        ],
+        "total": 760,
+        "method": "Card",
+        "status": "Completed",
+        "time": "2026-05-08 15:45"
+    },
+    {
+        "order_id": "ORD-1715202000",
+        "customer": "Amit",
+        "table": "T-12",
+        "items": [
+            {
+                "id": "52904",
+                "display_name": "Spring Rolls",
+                "price": 250
+            },
+            {
+                "id": "52904",
+                "display_name": "Spring Rolls",
+                "price": 250
+            }
+        ],
+        "total": 500,
+        "method": "UPI",
+        "status": "Completed",
+        "time": "2026-05-09 05:30"
+    },
+    {
+        "order_id": "ORD-1778289220",
+        "customer": "yewjiweh",
+        "table": "T-6",
+        "items": [
+            {
+                "id": 1003,
+                "name_en": "gobi",
+                "price": 79,
+                "calories": 567,
+                "category": "Veg",
+                "image": "assets\\gobi.jpeg",
+                "display_name": "gobi"
+            }
+        ],
+        "total": 79,
+        "method": "UPI",
+        "status": "Completed",
+        "time": "2026-05-09 06:43"
+    }
+]

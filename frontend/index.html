@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gourmet Digital</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fa-solid fa-utensils logo-icon"></i>
+        <h2>Gourmet</h2>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-target="menu-view"><i class="fa-solid fa-book-open"></i> Menu</button>
+        <button class="nav-btn" data-target="tracking-view"><i class="fa-solid fa-route"></i> Tracking</button>
+        <button class="nav-btn" data-target="kitchen-view"><i class="fa-solid fa-fire-burner"></i> Kitchen</button>
+        <button class="nav-btn" data-target="admin-view"><i class="fa-solid fa-chart-line"></i> Admin</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="lang-switch-wrapper" style="margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
+          <select id="langSwitch" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-main); font-family: 'Outfit', sans-serif; font-size: 14px; cursor: pointer; outline: none;">
+            <option value="en">🇬🇧 English</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="hi">🇮🇳 Hindi</option>
+            <option value="kn">🇮🇳 Kannada</option>
+            <option value="te">🇮🇳 Telugu</option>
+            <option value="ta">🇮🇳 Tamil</option>
+            <option value="zh">🇨🇳 中文</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ar">🇸🇦 العربية</option>
+          </select>
+        </div>
+        <div class="theme-switch-wrapper">
+          <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round">
+              <i class="fa-solid fa-sun icon-light"></i>
+              <i class="fa-solid fa-moon icon-dark"></i>
+            </div>
+          </label>
+          <span class="theme-label">Toggle Theme</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search for flavors..." />
+        </div>
+        <div class="cart-icon-wrapper" id="cartToggleBtn">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div id="views">
+        
+        <!-- Menu View -->
+        <div id="menu-view" class="view active">
+          <div class="hero">
+            <h1 class="playfair">Gourmet Digital</h1>
+            <p>Exquisite Flavors • Unmatched Experience</p>
+          </div>
+          
+          <div class="categories">
+            <button class="cat-btn active" data-cat="All">All</button>
+            <button class="cat-btn" data-cat="Starters">Starters</button>
+            <button class="cat-btn" data-cat="Veg">Vegetarian</button>
+            <button class="cat-btn" data-cat="Non-Veg">Non-Veg</button>
+          </div>
+
+          <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be injected here -->
+          </div>
+        </div>
+
+        <!-- Checkout View -->
+        <div id="checkout-view" class="view">
+          <h2><i class="fa-solid fa-credit-card"></i> Secure Checkout</h2>
+          <div class="checkout-container">
+            <div class="order-summary-card">
+              <h3>Order Summary</h3>
+              <ul id="checkoutItems"></ul>
+              <div class="total-row">
+                <span>Grand Total:</span>
+                <span id="checkoutTotal">₹0</span>
+              </div>
+            </div>
+            
+            <form id="checkoutForm" class="checkout-form">
+              <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="custName" required placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label>Table Number</label>
+                <select id="custTable">
+                  <option value="T-1">Table 1</option>
+                  <option value="T-2">Table 2</option>
+                  <option value="T-3">Table 3</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Payment Method</label>
+                <select id="payMethod">
+                  <option value="UPI">UPI / QR</option>
+                  <option value="Card">Credit/Debit Card</option>
+                  <option value="Cash">Cash at Counter</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary w-100">Confirm Order</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tracking View -->
+        <div id="tracking-view" class="view">
+          <h2><i class="fa-solid fa-clock"></i> Order Tracking <span id="trackOrderId"></span></h2>
+          
+          <div id="noOrderMsg" style="display:none; text-align:center; padding: 50px;">
+            <i class="fa-solid fa-box-open" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 20px;"></i>
+            <h3>No active orders</h3>
+            <p>Go to the menu and place an order to track it here.</p>
+          </div>
+
+          <div id="trackingContent" style="display:none;">
+            <div class="tracking-timeline">
+              <div class="timeline-step active">
+                <div class="step-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                <div class="step-info">
+                  <h4>Kitchen Received</h4>
+                  <p>We are prepping your ingredients.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div class="step-info">
+                  <h4>Cooking</h4>
+                  <p>Chef is working their magic.</p>
+                </div>
+              </div>
+              <div class="timeline-step">
+                <div class="step-icon"><i class="fa-solid fa-bell-concierge"></i></div>
+                <div class="step-info">
+                  <h4>Plating & Ready</h4>
+                  <p>Adding final garnishes and serving!</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Smart Waiting Entertainment -->
+            <div class="smart-waiting-card mt-4">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-gamepad"></i> Smart Waiting Entertainment</h3>
+                <span class="badge badge-purple">Earn Rewards!</span>
+              </div>
+              <div class="card-body">
+                <p>Play our food trivia while you wait. Get 3 correct answers for a free dessert!</p>
+                
+                <div id="triviaContainer" class="trivia-box">
+                  <h4 id="triviaQuestion">Question will appear here</h4>
+                  <div class="trivia-options" id="triviaOptions">
+                    <!-- Options injected via JS -->
+                  </div>
+                  <p id="triviaFeedback" class="mt-2"></p>
+                </div>
+                
+                <div id="triviaSuccess" style="display:none; text-align:center;">
+                  <i class="fa-solid fa-gift" style="font-size: 2rem; color: #8b5cf6; margin-bottom: 10px;"></i>
+                  <h4>Congratulations!</h4>
+                  <p>You won a free dessert! Show code <strong>SWEET-WAIT</strong> to your server.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kitchen View -->
+        <div id="kitchen-view" class="view">
+          <div id="kitchenLogin">
+            <div class="login-box">
+              <h2><i class="fa-solid fa-fire-burner"></i> Kitchen Staff Login</h2>
+              <input type="password" id="kitchenPin" placeholder="Enter PIN (1234)">
+              <button id="kitchenLoginBtn" class="btn-primary mt-2 w-100">Enter Kitchen</button>
+              <p id="kitchenError" class="error-text mt-2"></p>
+            </div>
+          </div>
+
+          <div id="kitchenDashboard" style="display:none;">
+            <h2><i class="fa-solid fa-receipt"></i> Kitchen Display System (KDS)</h2>
+            <div class="orders-management mt-4">
+              <div style="background-color: var(--card-bg); padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+                <table class="orders-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                  <thead>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                      <th style="padding: 10px;">Order ID</th>
+                      <th style="padding: 10px;">Table</th>
+                      <th style="padding: 10px;">Items to Prepare</th>
+                      <th style="padding: 10px;">Time</th>
+                      <th style="padding: 10px;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="kitchenOrdersList">
+                    <!-- Kitchen orders injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <button class="btn-primary" style="background: transparent; border: 2px solid var(--border-color); color: var(--text-main); width: 100%;" onclick="toggleKitchenHistory()">View Previously Ready Orders <i class="fa-solid fa-chevron-down"></i></button>
+              <div id="kitchenHistoryContainer" style="display:none; margin-top: 15px; background-color: var(--card-bg); padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
+                <table class="orders-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                  <thead>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                      <th style="padding: 10px;">Order ID</th>
+                      <th style="padding: 10px;">Table</th>
+                      <th style="padding: 10px;">Items</th>
+                      <th style="padding: 10px;">Time</th>
+                      <th style="padding: 10px;">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="kitchenHistoryList">
+                    <!-- History injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin View -->
+        <div id="admin-view" class="view">
+          <div id="adminLogin">
+            <div class="login-box">
+              <h2><i class="fa-solid fa-lock"></i> Staff Login</h2>
+              <input type="password" id="adminPin" placeholder="Enter PIN (1234)">
+              <button id="adminLoginBtn" class="btn-primary mt-2 w-100">Access Dashboard</button>
+              <p id="adminError" class="error-text mt-2"></p>
+            </div>
+          </div>
+
+          <div id="adminDashboard" style="display:none;">
+            <h2><i class="fa-solid fa-chart-pie"></i> Restaurant Analytics</h2>
+            
+            <div class="metrics-grid mt-3">
+              <div class="metric-card">
+                <div class="metric-title">Total Revenue</div>
+                <div class="metric-value" id="adminRevenue">₹0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-title">Active Orders</div>
+                <div class="metric-value" id="adminActiveOrders">0</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-title">Total Orders</div>
+                <div class="metric-value" id="adminTotalOrders">0</div>
+              </div>
+            </div>
+
+            <!-- Orders Management -->
+            <div class="orders-management mt-4">
+              <div class="card-header" style="background-color: var(--card-bg); border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); border: 1px solid var(--border-color); border-bottom: none;">
+                <h3><i class="fa-solid fa-list-check"></i> Manage Orders</h3>
+              </div>
+              <div style="background-color: var(--card-bg); padding: 20px; border: 1px solid var(--border-color); border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg);">
+                <table class="orders-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                  <thead>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                      <th style="padding: 10px;">Order ID</th>
+                      <th style="padding: 10px;">Customer</th>
+                      <th style="padding: 10px;">Items</th>
+                      <th style="padding: 10px;">Promo</th>
+                      <th style="padding: 10px;">Total</th>
+                      <th style="padding: 10px;">Status</th>
+                      <th style="padding: 10px;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminOrdersList">
+                    <!-- Orders injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Menu Inventory Management -->
+            <div class="menu-management mt-4">
+              <div class="card-header" style="background-color: var(--card-bg); border-top-left-radius: var(--radius-lg); border-top-right-radius: var(--radius-lg); border: 1px solid var(--border-color); border-bottom: none; display: flex; justify-content: space-between;">
+                <h3><i class="fa-solid fa-utensils"></i> Menu Inventory</h3>
+                <button class="btn-primary" style="padding: 6px 15px; font-size: 14px;" onclick="openMenuForm()">+ Add New Item</button>
+              </div>
+              <div style="background-color: var(--card-bg); padding: 20px; border: 1px solid var(--border-color); border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-lg);">
+                <table class="orders-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                  <thead>
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                      <th style="padding: 10px;">Image</th>
+                      <th style="padding: 10px;">Name</th>
+                      <th style="padding: 10px;">Category</th>
+                      <th style="padding: 10px;">Price</th>
+                      <th style="padding: 10px;">Calories</th>
+                      <th style="padding: 10px;">Chef's Choice</th>
+                      <th style="padding: 10px;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminMenuList">
+                    <!-- Menu Inventory injected via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-grid mt-4">
+              <!-- AI Food Waste Reduction -->
+              <div class="ai-card" style="display:flex; flex-direction:column;">
+                <div class="card-header">
+                  <h3><i class="fa-solid fa-recycle"></i> AI Food Waste Engine</h3>
+                  <span class="badge badge-green">Live Analysis</span>
+                </div>
+                <div class="card-body" style="flex:1; display:flex; flex-direction:column;">
+                  <div id="aiAlertsContainer">
+                    <!-- Dynamic AI Alerts injected here -->
+                  </div>
+                  <div style="margin-top:auto; padding-top:20px;">
+                    <button class="btn-primary w-100" onclick="applyAIRecommendations()"><i class="fa-solid fa-wand-magic-sparkles"></i> Apply AI Strategies</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Blockchain Traceability Log -->
+              <div class="blockchain-card">
+                 <div class="card-header">
+                  <h3><i class="fa-solid fa-link"></i> Blockchain Traceability</h3>
+                  <select id="blockchainOrderSelect" onchange="renderBlockchainTrace()" style="padding:4px 8px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-color); color:var(--text-main); font-size:12px;">
+                    <option value="">Select Order...</option>
+                  </select>
+                </div>
+                <div class="card-body">
+                  <div id="blockchainContent">
+                    <p style="text-align:center; color:var(--text-muted); margin-top:20px;">Select an order to view its immutable ingredient trace.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay">
+      <div class="cart-panel">
+        <div class="cart-header">
+          <h2>Your Tray</h2>
+          <button id="closeCartBtn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+          <!-- Items injected via JS -->
+        </div>
+        <div class="cart-footer">
+          <div class="total-row">
+            <span>Total:</span>
+            <span id="cartTotalValue">₹0</span>
+          </div>
+          <button id="goToCheckoutBtn" class="btn-primary w-100 mt-2">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Add/Edit Form Overlay -->
+    <div class="cart-overlay" id="menuFormOverlay">
+      <div class="cart-panel" style="width: 450px;">
+        <div class="cart-header">
+          <h2 id="menuFormTitle">Add Menu Item</h2>
+          <button class="icon-btn" onclick="closeMenuForm()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" style="padding: 20px;">
+          <form id="menuItemForm" onsubmit="handleMenuFormSubmit(event)">
+            <input type="hidden" id="menuItemId">
+            <div class="form-group">
+              <label>Name of Food</label>
+              <input type="text" id="menuItemName" required>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="menuItemCat" required>
+                <option value="Veg">Vegetarian</option>
+                <option value="Non-Veg">Non-Veg</option>
+                <option value="Starters">Starters</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex; gap:10px;">
+              <div style="flex:1;">
+                <label>Price (₹)</label>
+                <input type="number" id="menuItemPrice" required min="1">
+              </div>
+              <div style="flex:1;">
+                <label>Calories (kcal)</label>
+                <input type="number" id="menuItemCal" required min="1">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Image URL</label>
+              <input type="url" id="menuItemImage" required placeholder="https://images.unsplash.com/...">
+            </div>
+            <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top:20px;">
+              <input type="checkbox" id="menuItemChoice" style="width:20px; height:20px;">
+              <label style="margin:0;">✨ Mark as Chef's Choice</label>
+            </div>
+            <button type="submit" class="btn-primary w-100 mt-4">Save Food Item</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="menu-view">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Menu</span>
+      </button>
+      <button class="nav-btn" data-target="tracking-view">
+        <i class="fa-solid fa-route"></i>
+        <span>Track</span>
+      </button>
+      <button class="nav-btn" data-target="kitchen-view">
+        <i class="fa-solid fa-fire-burner"></i>
+        <span>Kitchen</span>
+      </button>
+      <button class="nav-btn" data-target="admin-view">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Admin</span>
+      </button>
+    </nav>
+
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
